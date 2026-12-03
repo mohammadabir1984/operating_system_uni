@@ -1,4 +1,5 @@
 #include <stdio.h>
+
 typedef struct {
     int pID;
     int AT;
@@ -6,6 +7,7 @@ typedef struct {
     int CT;
     int WT;
     int TAT;
+    int start;
 }process;
 
 static void  swap_process(process *a, process *b){
@@ -34,11 +36,41 @@ void schedule_fcfs(process procs[],int n){
     if(n<=1) return;
     sort_fcfs_order(procs,n);
     int time = 0;
-    
+    for(int i=0;i<n;i++){
+        if(time< procs[i].AT){
+            time = procs[i].AT;
+        }  
+        procs[i].start = time;
+        procs[i].CT = procs[i].start + procs[i].BT;
+        procs[i].TAT = procs[i].CT - procs[i].AT;
+        procs[i].WT = procs[i].TAT - procs[i].BT;
+        time = procs[i].CT;
+    }
 }
 
 
 
 int main(){
+    int n;
+    printf("Enter the number of process(s) : \n");
+    scanf("%d",&n);
+    //initilazing the process structure array
+    process procs [n];
+    printf("Enter the IDs of each process: \n");
+    for(int i=0;i<n;i++){
+        scanf("%d",&procs[i].pID);
+    }
+    for(int i=0;i<n;i++){
+        printf("Enter the Arrival time for the process P%d:  ",procs[i].pID);
+        scanf("%d",&procs[i].AT);
+        printf("\nEnter the Burst time for the process P%d: ",procs[i].pID);
+        scanf("%d",&procs[i].BT);
+    }
+    schedule_fcfs(procs,n);
+    int total_waiting_time = 0;
+    for(int i=0;i<n;i++){
+        total_waiting_time += procs[i].WT;
+    }
+    printf("\nTotal waiting time : %d\n", total_waiting_time);
     return 0;
 }
