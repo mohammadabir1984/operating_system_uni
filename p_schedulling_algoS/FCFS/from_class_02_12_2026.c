@@ -1,7 +1,8 @@
 #include <stdio.h>
 
 // fast come fast serve alorithm to find  the total waiting time and the average waiting time
-
+// for this approach there's no difference in Arrival time for each of the process.
+// so the 
 int main(){
     int n;
     printf("Enter the number of process(S): \n");
