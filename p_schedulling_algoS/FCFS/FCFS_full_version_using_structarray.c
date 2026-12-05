@@ -16,7 +16,7 @@ static void  swap_process(process *a, process *b){
     *b = temp;
 }
 
-static void sort_fcfs_order(process procs[], int n){
+static void sort_procs_based_on_AT(process procs[], int n){
     if(n<=1) return;
     for(int i=0;i<n-1;i++){
         int swapped = 0;
@@ -34,7 +34,7 @@ static void sort_fcfs_order(process procs[], int n){
 
 void schedule_fcfs(process procs[],int n){
     if(n<=1) return;
-    sort_fcfs_order(procs,n);
+    sort_procs_based_on_AT(procs,n);
     int time = 0;
     for(int i=0;i<n;i++){
         if(time< procs[i].AT){
